@@ -1,0 +1,27 @@
+name: Daily SF Keys to Discord
+
+on:
+  schedule:
+    - cron: '6 17 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ดึงไฟล์โค้ดจาก Repository
+        uses: actions/checkout@v4
+
+      - name: ตั้งค่า Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: ติดตั้งไลบรารี requests
+        run: pip install requests
+
+      - name: รันสคริปต์ส่งโค้ดเข้า Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python send_keys.py
